@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://dg6bhpii0d14k"]
+
+[node name="2 second timer" type="Timer"]
+wait_time = 2.0

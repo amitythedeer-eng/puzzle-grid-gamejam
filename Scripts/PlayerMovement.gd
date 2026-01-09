@@ -1,9 +1,15 @@
 extends Node2D
 
 @onready var tile_map = $".."
+
 var last_move_time : float 
+
 @export var move_rate : float = 0.3
 
+#timer for tile destruction
+@onready var destroy_timer : Timer = $"../2 second timer"
+
+@onready var Tilemap: TileMapLayer = $".."
 
 func _process(delta: float) -> void:
 	#if Input.is_action_pressed("Up"):
@@ -51,9 +57,22 @@ func move(direction: Vector2):
 	
 	if tile_data.get_custom_data("walkable") == false:
 		return
+	elif tile_data.get_custom_data("walkable") == true:
+		
+		#move the player
+		global_position = tile_map.map_to_local(target_tile)
+		
+		#start 2 second timer
+		
+		
 	
-	#Move player
-	global_position = tile_map.map_to_local(target_tile)
+	
+	
 	
 	if tile_data.get_custom_data("death") == true:
 		print("GAME OVER")
+
+
+
+func _on__second_timer_timeout() -> void:
+	pass
