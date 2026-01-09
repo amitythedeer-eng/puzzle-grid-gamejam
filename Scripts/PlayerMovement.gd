@@ -1,6 +1,8 @@
 extends Node2D
 
 @onready var tile_map = $".."
+var tileSetNumber = 0
+var deathTile = Vector2i(8,7)
 
 var last_move_time : float 
 
@@ -8,8 +10,6 @@ var last_move_time : float
 
 #timer for tile destruction
 @onready var destroy_timer : Timer = $"../2 second timer"
-
-@onready var Tilemap: TileMapLayer = $".."
 
 func _process(delta: float) -> void:
 	#if Input.is_action_pressed("Up"):
