@@ -1,29 +1,73 @@
 extends Area2D
 
-#Plan is to use Vector2i to get my coordinates in the grid and localize all movement to Vector2i
-#Coordinates within the grid.
-#Player will pickup keys or other objects by walking into them
-
 #example code
 var tile_size : int = 16
-var inputs = {"Right": Vector2.RIGHT,
-"Left": Vector2.LEFT,
-"Up": Vector2.UP,
-"Down": Vector2.DOWN}
 
-@onready var ray = $RayCast2D
 
-func _ready() -> void:
-	position = position.snapped(Vector2.ONE * tile_size)
-	position += Vector2.ONE * tile_size/2
 
-func _unhandled_input(event):
-	for dir in inputs.keys():
-		if event.is_action_pressed(dir):
-			move(dir)
 
-func move(dir):
-	ray.target_position = inputs[dir] * tile_size
-	ray.force_raycast_update()
-	if !ray.is_colliding():
-		position += inputs[dir] * tile_size
+#the following code is from a Godot 3.5.1 tutorial using just tilemaps and is just
+#here as an example
+
+#var dir = Vector2.ZERO
+#var cell_size = 16
+#
+#@onready var world = $".."
+#@onready var tilemaplayer = $"../FloorLayer"
+#
+#func _ready() -> void:
+	#cell_size = tilemaplayer.cellsize
+#
+#func _input(event: InputEvent) -> void:
+	#if event.is_action_pressed("Left"):
+		#dir = Vector2.LEFT
+		#var can_move = check_tile()
+		#if can_move:
+			#self.global_position.x -= cell_size.x
+		#else:
+			#print("YOUR ARE HITTING THE WALLDUMBFUCK")
+			#
+	#if event.is_action_pressed("Right"):
+		#dir = Vector2.RIGHT
+		#var can_move = check_tile()
+		#if can_move:
+			#self.global_position.x += cell_size.x
+		#else:
+			#print("YOUR ARE HITTING THE WALLDUMBFUCK")
+			#
+	#if event.is_action_pressed("Up"):
+		#dir = Vector2.UP
+		#var can_move = check_tile()
+		#if can_move:
+			#self.global_position.y -= cell_size.y
+		#else:
+			#print("YOUR ARE HITTING THE WALLDUMBFUCK")
+			#
+	#if event.is_action_pressed("Down"):
+		#dir = Vector2.DOWN
+		#var can_move = check_tile()
+		#if can_move:
+			#self.global_position.y += cell_size.y
+		#else:
+			#print("YOUR ARE HITTING THE WALLDUMBFUCK")
+			#
+#
+#func check_tile():
+	#var new_pos = self.global_position + (dir * cell_size)
+	#var con_pos = convert_pos(new_pos)
+	#var tile_id = tilemaplayer.check_tile_id(con_pos)
+	#
+	#var acceptable_tile = false
+	#for tile in tilemaplayer.walkable_tile_id:
+		#if tile_id == tile:
+			#acceptable_tile = true
+	#
+	#if acceptable_tile:
+		#return true
+	#else:
+		#return false
+#
+#func convert_pos(pos : Vector2):
+	#var converted = pos - (cell_size * 0.5)
+	#converted /= cell_size
+	#return converted
