@@ -1,41 +1,54 @@
 extends Node2D
 
+@export var scene_to_load : PackedScene
+
 @onready var tile_map = $".."
-var tileSetNumber = 0
-var deathTile = Vector2i(8,7)
+var tile_set = 0
+var death_tile = Vector2i(8,7)
 
 var last_move_time : float 
 
-@export var move_rate : float = 0.3
+@export var move_rate : float = 0.1
+@export var tile_timer : float = 2.0
 
-#timer for tile destruction
-@onready var destroy_timer : Timer = $"../2 second timer"
+var pending_tiles: Dictionary = {}
+
+var has_key = false
 
 func _process(delta: float) -> void:
-	#if Input.is_action_pressed("Up"):
-		#move(Vector2.UP)
-	#elif Input.is_action_pressed("Down"):
-		#move(Vector2.DOWN)
-	#elif Input.is_action_pressed("Left"):
-		#move(Vector2.LEFT)
-	#elif Input.is_action_pressed("Right"):
-		#move(Vector2.RIGHT)
+	var now = Time.get_unix_time_from_system()
+	var tile_array: Array[Vector2i] = []
+	
+	for tile_pos in pending_tiles:
+		if now - pending_tiles[tile_pos] >= tile_timer:
+			tile_map.set_cell(tile_pos, tile_set, death_tile)
+			tile_array.append(tile_pos)
+	
+	for tile_pos in tile_array:
+		pending_tiles.erase(tile_pos)
 	pass
 
 func _unhandled_input(event):
+	
+	
+	
 	if Time.get_unix_time_from_system() - last_move_time > move_rate:
 		if event.is_action_pressed("Up"):
 			move(Vector2.UP)
 			last_move_time = Time.get_unix_time_from_system()
+			
 		elif event.is_action_pressed("Down"):
 			move(Vector2.DOWN)
 			last_move_time = Time.get_unix_time_from_system()
+			
 		elif event.is_action_pressed("Left"):
 			move(Vector2.LEFT)
 			last_move_time = Time.get_unix_time_from_system()
+			
 		elif event.is_action_pressed("Right"):
 			move(Vector2.RIGHT)
 			last_move_time = Time.get_unix_time_from_system()
+			
 	else:
 		return
 
@@ -64,15 +77,26 @@ func move(direction: Vector2):
 		
 		#start 2 second timer
 		
-		
-	
-	
-	
 	
 	if tile_data.get_custom_data("death") == true:
 		print("GAME OVER")
+	
+	if tile_data.get_custom_data("next") == true:
+		if has_key == true:
+			get_tree().change_scene_to_packed(scene_to_load)
+	
+	if not pending_tiles.has(target_tile):
+		pending_tiles[target_tile] = Time.get_unix_time_from_system()
 
-
-
-func _on__second_timer_timeout() -> void:
+func _swap_tile():
 	pass
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	has_key = true
+	
+	print("YOU HAVE A KEY")
+
+
+func _on_area_2d_2_area_entered(area: Area2D) -> void:
+	pass # Replace with function body.
