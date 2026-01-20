@@ -74,11 +74,9 @@ func move(direction: Vector2):
 		
 		#move the player
 		global_position = tile_map.map_to_local(target_tile)
-		
-		#start 2 second timer
-		
 	
 	if tile_data.get_custom_data("death") == true:
+		get_tree().reload_current_scene()
 		print("GAME OVER")
 	
 	if tile_data.get_custom_data("next") == true:

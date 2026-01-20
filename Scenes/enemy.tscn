@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://b6yq0302658i8"]
+
+[ext_resource type="Script" uid="uid://bm8uyr5ib3q07" path="res://Scripts/enemy.gd" id="1_1f0kj"]
+[ext_resource type="Texture2D" uid="uid://chrn88p3qd6sb" path="res://Materials/2D Pixel Dungeon Asset Pack/Character_animation/monsters_idle/skull/v2/skull_v2_3.png" id="2_afpow"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kg31f"]
+radius = 6.0
+
+[node name="Enemy" type="Area2D"]
+script = ExtResource("1_1f0kj")
+move_direction = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_kg31f")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_afpow")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

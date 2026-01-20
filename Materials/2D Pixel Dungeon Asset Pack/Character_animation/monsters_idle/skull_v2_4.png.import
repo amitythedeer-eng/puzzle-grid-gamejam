@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgwwmndc74ont"
-path="res://.godot/imported/skull_v2_4.png-01890033b491b84613722e25c0a93356.ctex"
+path="res://.godot/imported/skull_v2_4.png-bd1cda69e0c733d80cf5c0a72e609217.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Materials/2D Pixel Dungeon Asset Pack/Character_animation/monsters_idle/skull/v2/skull_v2_4.png"
-dest_files=["res://.godot/imported/skull_v2_4.png-01890033b491b84613722e25c0a93356.ctex"]
+source_file="res://Materials/2D Pixel Dungeon Asset Pack/Character_animation/monsters_idle/skull_v2_4.png"
+dest_files=["res://.godot/imported/skull_v2_4.png-bd1cda69e0c733d80cf5c0a72e609217.ctex"]
 
 [params]
 

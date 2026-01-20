@@ -197,7 +197,7 @@ position = Vector2(-24, -24)
 scale = Vector2(1, 1)
 
 [node name="Key" type="Node2D" parent="."]
-position = Vector2(-8, -24)
+position = Vector2(-120, 40)
 
 [node name="Sprite2D" type="Sprite2D" parent="Key"]
 texture = ExtResource("7_ehjmi")
